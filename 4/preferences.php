@@ -60,15 +60,12 @@ $translations = [
         'choose' => 'Выберите PDF-файл размером до 5 МиБ',
         'upload' => 'Загрузить',
         'uploaded' => 'PDF загружен.',
-        'upload_error' => 'Выберите файл и повторите загрузку.',
         'size_error' => 'Размер файла должен быть больше нуля и не превышать 5 МиБ.',
         'format_error' => 'Загрузите файл в формате PDF с расширением .pdf.',
         'filename_error' => 'Имя файла должно содержать до 255 байт в кодировке UTF-8.',
         'empty' => 'Загруженных документов пока нет.',
         'file' => 'Имя файла',
-        'size' => 'Размер, байт',
-        'not_found' => 'Документ не найден.',
-        'bad_request' => 'Запрос не удалось обработать. Обновите страницу.'
+        'size' => 'Размер, байт'
     ],
     'en' => [
         'title' => 'Marketplace',
@@ -91,15 +88,12 @@ $translations = [
         'choose' => 'Choose a PDF file up to 5 MiB',
         'upload' => 'Upload',
         'uploaded' => 'PDF uploaded.',
-        'upload_error' => 'Choose a file and try uploading it again.',
         'size_error' => 'The file must be larger than zero and at most 5 MiB.',
         'format_error' => 'Upload a PDF file with a .pdf extension.',
         'filename_error' => 'The file name must use UTF-8 and be at most 255 bytes long.',
         'empty' => 'There are no uploaded documents yet.',
         'file' => 'File name',
-        'size' => 'Size in bytes',
-        'not_found' => 'Document not found.',
-        'bad_request' => 'The request could not be processed. Refresh the page.'
+        'size' => 'Size in bytes'
     ]
 ];
 

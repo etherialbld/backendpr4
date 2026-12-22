@@ -1,7 +1,6 @@
 <?php
 
 require_once __DIR__ . '/api/db.php';
-require_once __DIR__ . '/preferences.php';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 $file = null;
@@ -14,8 +13,7 @@ if ($id) {
 
 if (!$file) {
     http_response_code(404);
-    header('Content-Type: text/plain; charset=UTF-8');
-    exit($text['not_found']);
+    exit;
 }
 
 header('Content-Type: application/pdf');

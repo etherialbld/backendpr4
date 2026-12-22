@@ -4,13 +4,13 @@ require_once __DIR__ . '/api/db.php';
 require_once __DIR__ . '/preferences.php';
 require_once __DIR__ . '/session.php';
 
-function uploadPdf(mysqli $mysqli, array $file): string {
+function uploadPdf(mysqli $mysqli, array $file): ?string {
     $error = $file['error'] ?? UPLOAD_ERR_NO_FILE;
     if ($error === UPLOAD_ERR_INI_SIZE || $error === UPLOAD_ERR_FORM_SIZE) {
         return 'size_error';
     }
     if ($error !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
-        return 'upload_error';
+        return null;
     }
 
     $size = $file['size'];
@@ -25,7 +25,7 @@ function uploadPdf(mysqli $mysqli, array $file): string {
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
     $content = file_get_contents($file['tmp_name']);
     if ($content === false) {
-        return 'upload_error';
+        return null;
     }
     if (strtolower(pathinfo($filename, PATHINFO_EXTENSION)) !== 'pdf'
         || $mime !== 'application/pdf'
@@ -67,8 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['message'] = 'size_error';
     } elseif (!is_string($submittedToken) || !hash_equals($token, $submittedToken)) {
         http_response_code(403);
-        header('Content-Type: text/plain; charset=UTF-8');
-        exit($text['bad_request']);
+        exit;
     } elseif ($action === 'preferences') {
         savePreferences(
             readName($_POST['name'] ?? ''),
@@ -80,8 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['message'] = uploadPdf($mysqli, $_FILES['pdf'] ?? []);
     } else {
         http_response_code(400);
-        header('Content-Type: text/plain; charset=UTF-8');
-        exit($text['bad_request']);
+        exit;
     }
 
     session_write_close();
