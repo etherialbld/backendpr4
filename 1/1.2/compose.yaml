@@ -1,0 +1,9 @@
+services:
+ web:
+  build: .
+  ports:
+   - "8080:80"
+  volumes:
+   - ./drawer:/var/www/html/drawer
+   - ./sort:/var/www/html/sort
+   - ./server:/var/www/html/server
