@@ -1,0 +1,83 @@
+body {
+    color-scheme: light;
+    background: #f3f5f7;
+    color: #202531;
+    font: 16px/1.5 system-ui, sans-serif;
+    margin: 0;
+}
+
+body.dark {
+    color-scheme: dark;
+    background: #1b1e25;
+    color: #ecedf0;
+}
+
+main {
+    margin: 24px auto;
+    max-width: 720px;
+    padding: 0 16px;
+}
+
+a {
+    color: #194e9a;
+}
+
+.dark a {
+    color: #a9ccff;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+section {
+    border: 1px solid #8a9099;
+    border-radius: 6px;
+    margin: 16px 0;
+    padding: 16px;
+}
+
+h2 {
+    margin: 0 0 12px;
+}
+
+form, label {
+    display: grid;
+    gap: 6px;
+}
+
+form {
+    gap: 12px;
+    max-width: 400px;
+}
+
+input, select, button {
+    font: inherit;
+    min-width: 0;
+    padding: 6px 8px;
+}
+
+button {
+    justify-self: start;
+    cursor: pointer;
+}
+
+.message {
+    border-inline-start: 3px solid currentColor;
+    padding-inline-start: 10px;
+}
+
+table {
+    border-collapse: collapse;
+    margin-top: 16px;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #8a9099;
+    padding: 6px 10px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
